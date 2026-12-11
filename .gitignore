@@ -1,0 +1,24 @@
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# 環境變數與私密金鑰（避免意外洩漏 API Key）
+.env
+.env.local
+.env.*.local
+secrets.json
+*.key
+
+# Obsidian 個人視窗狀態與快取（保留 .obsidian/graph.json 配色設定）
+obsidian-vault/.obsidian/workspace.json
+obsidian-vault/.obsidian/workspace-mobile.json
+obsidian-vault/.obsidian/cache
+
+# 開發與暫存紀錄
+*.log
+npm-debug.log*
+node_modules/

@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 驅動的理工科全流程備考系統｜微積分 × 普通物理</title>
+  <style>
+    :root {
+      --bg-0: #060912;
+      --bg-1: #0c1222;
+      --bg-2: #121b30;
+      --card: rgba(17, 25, 45, 0.78);
+      --card-solid: #11192d;
+      --card-hover: rgba(24, 36, 64, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text-1: #f1f5f9;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --font-sans: "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-0); color: var(--text-1); }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 40%),
+        linear-gradient(180deg, #060912 0%, #090f1d 50%, #060912 100%);
+      color: var(--text-1);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    /* Subtle cyber grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 18, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #060912;
+      font-size: 16px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover {
+      color: var(--text-1);
+      background: rgba(148, 163, 184, 0.1);
+    }
+    .nav-pill.active {
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-1);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.98);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      border-color: transparent;
+    }
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+    }
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+    }
+
+    section {
+      scroll-margin-top: 82px;
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      color: var(--text-3);
+      font-size: 14px;
+      max-width: 680px;
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 32px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.2), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(167, 139, 250, 0.18), transparent 45%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(10, 15, 30, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.3vw, 42px);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(95deg, #ffffff 10%, #bae6fd 58%, #ddd6fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-2);
+      font-size: 15px;
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.1;
+    }
+    .stat-box:nth-child(2) .stat-num { color: var(--violet); }
+    .stat-box:nth-child(3) .stat-num { color: var(--emerald); }
+    .stat-box:nth-child(4) .stat-num { color: var(--amber); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 5px;
+    }
+
+    /* Pain Points Grid */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .pain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pain-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .pain-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .pain-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .pain-card p { font-size: 13px; color: var(--text-3); }
+
+    /* Architecture Flow */
+    .arch-card { margin-bottom: 24px; }
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+    }
+    .arch-step {
+      position: relative;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: left;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .arch-step:hover {
+      border-color: var(--cyan);
+      background: rgba(20, 33, 58, 0.95);
+      transform: translateY(-3px);
+    }
+    .arch-step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .arch-step h4 { font-size: 14px; margin-bottom: 5px; }
+    .arch-step p { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+    .arch-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Tools Table */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-3);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(15, 23, 42, 0.65);
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Section 2: LINE Bot Simulator + QR Placeholder */
+    .line-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .phone-frame {
+      background: #0b1120;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .line-header {
+      background: linear-gradient(90deg, #0f172a, #132238);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .line-bot-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .line-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06c755, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #04130b;
+      font-size: 15px;
+    }
+    .mem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      font-weight: 600;
+    }
+    .quick-prompts {
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .prompt-chip {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
+      transition: all 0.18s ease;
+    }
+    .prompt-chip:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+    }
+    .prompt-chip.danger {
+      border-color: rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.1);
+      color: #fecdd3;
+    }
+
+    .chat-body {
+      height: 410px;
+      overflow-y: auto;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.05), transparent 40%),
+        #0a101d;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 86%; }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .msg-row.bot { align-self: flex-start; align-items: flex-start; }
+    .msg-meta {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-bottom: 4px;
+      padding: 0 4px;
+    }
+    .bubble {
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-row.user .bubble {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-row.bot .bubble {
+      background: #162137;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text-1);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1;
+      background: #091020;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text-1);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--cyan); }
+
+    /* Obsidian Export Preview Drawer */
+    .obsidian-preview {
+      margin-top: 16px;
+      background: #0b1222;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .obsidian-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .md-code {
+      background: #060a14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+
+    /* QR Code Placeholder Card */
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .qr-dropzone {
+      position: relative;
+      border: 2px dashed rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      background: rgba(9, 15, 29, 0.85);
+      padding: 24px 18px;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .qr-dropzone:hover, .qr-dropzone.dragover {
+      border-color: var(--cyan);
+      background: rgba(14, 30, 56, 0.85);
+    }
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(167, 139, 250, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+    }
+    .qr-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-3);
+      padding: 12px;
+    }
+    .qr-hint {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .qr-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Section 3: Interactive Knowledge Graph */
+    .graph-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-2);
+    }
+    .filter-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .graph-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .graph-stage {
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(circle at 75% 60%, rgba(167, 139, 250, 0.09), transparent 45%),
+        #080e1c;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 520px;
+      user-select: none;
+    }
+    .graph-stage svg {
+      width: 100%;
+      height: 520px;
+      display: block;
+      touch-action: none;
+    }
+    .graph-legend {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-3);
+      background: rgba(6, 9, 18, 0.78);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .node-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+    .formula-box {
+      background: #070c18;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #e0f2fe;
+      line-height: 1.8;
+    }
+    .link-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wiki-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+      transition: all 0.15s ease;
+    }
+    .wiki-chip:hover {
+      background: rgba(167, 139, 250, 0.28);
+      transform: translateY(-1px);
+    }
+    .tag-chip {
+      font-size: 11.5px;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .exam-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Section 4: 3-Stage English Writing Comparison */
+    .writing-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stage-tab {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text-2);
+      transition: all 0.2s ease;
+    }
+    .stage-tab:hover { border-color: rgba(56, 189, 248, 0.4); }
+    .stage-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14));
+      border-color: var(--cyan);
+      color: var(--text-1);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+    }
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+    .stage-name { font-size: 15px; font-weight: 700; }
+    .stage-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .diff-pane {
+      background: #080e1c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .diff-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .diff-text {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--text-2);
+    }
+    .hl-del {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fda4af;
+      text-decoration: line-through;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .hl-warn {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border-bottom: 1px dashed var(--amber);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .hl-add {
+      background: rgba(52, 211, 153, 0.2);
+      color: #a7f3d0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    .meter-row { margin-bottom: 12px; }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      color: var(--text-2);
+    }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section 5: Presentation Control Deck */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .control-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .control-box h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .control-box p { font-size: 13px; color: var(--text-3); }
+    .audio-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 24px;
+    }
+    .audio-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--cyan);
+      transition: height 0.2s ease;
+    }
+    .audio-bars.playing .audio-bar {
+      animation: bounce 0.9s infinite ease-in-out alternate;
+    }
+    .audio-bars.playing .audio-bar:nth-child(2) { animation-delay: 0.15s; background: var(--violet); }
+    .audio-bars.playing .audio-bar:nth-child(3) { animation-delay: 0.3s; background: var(--emerald); }
+    .audio-bars.playing .audio-bar:nth-child(4) { animation-delay: 0.45s; background: var(--cyan); }
+    .audio-bars.playing .audio-bar:nth-child(5) { animation-delay: 0.6s; background: var(--violet); }
+    @keyframes bounce {
+      from { height: 5px; }
+      to { height: 22px; }
+    }
+    .github-edit-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .text-input {
+      flex: 1;
+      background: #080e1c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text-1);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--cyan); }
+
+    /* Floating Bottom Dock */
+    .floating-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      flex-wrap: wrap;
+      max-width: calc(100vw - 24px);
+    }
+    .dock-divider { width: 1px; height: 20px; background: var(--border); }
+    .dock-status { font-size: 12px; color: var(--text-3); padding: 0 4px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 24px;
+      z-index: 80;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--text-1);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero-grid, .line-grid, .graph-layout, .diff-grid, .metrics-grid, .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .pain-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-flow { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .pain-grid, .arch-flow, .stage-tabs { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 18px 14px 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">Σ</div>
+        <div>
+          <div>AI 理工全流程備考系統</div>
+          <span class="brand-sub">CALCULUS × GENERAL PHYSICS · LIVE DEMO</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="主要區塊導覽">
+        <a class="nav-pill active" href="#sec-overview" data-sec="sec-overview">01 總覽架構</a>
+        <a class="nav-pill" href="#sec-line" data-sec="sec-line">02 LINE 助教</a>
+        <a class="nav-pill" href="#sec-graph" data-sec="sec-graph">03 知識圖譜</a>
+        <a class="nav-pill" href="#sec-writing" data-sec="sec-writing">04 英文精修</a>
+        <a class="nav-pill" href="#sec-controls" data-sec="sec-controls">05 展示控制</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn btn-sm" id="topAudioBtn" type="button">♪ 開啟背景音</button>
+        <button class="btn btn-primary btn-sm" id="topFullscreenBtn" type="button">⛶ 全螢幕展示</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 區塊 1：總覽與架構 ==================== -->
+    <section id="sec-overview">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              大學 AI 工具課程期末專題｜筆電全螢幕互動展示
+            </div>
+            <h1>AI 驅動的理工科全流程備考系統</h1>
+            <p>
+              針對大一必修「微積分」與「普通物理」，串聯 <strong>NotebookLM 教材梳理</strong>、<strong>LINE Bot × Gemini 多輪解題</strong>、<strong>Obsidian 雙向知識圖譜</strong> 與 <strong>Grammarly 英文精修</strong>，打造從「看懂觀念 → 即時解惑 → 結構沉澱 → 考場作答」的完整備考閉環。
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#sec-line">立即互動：LINE 助教模擬 →</a>
+              <a class="btn" href="#sec-graph">探索互動知識圖譜</a>
+              <a class="btn" href="#sec-writing">查看英文三階段精修</a>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">7 項</div>
+              <div class="stat-label">課程 AI 工具深度整合</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">10 + 1</div>
+              <div class="stat-label">微積分 × 普物互連核心筆記</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">3 階段</div>
+              <div class="stat-label">全英文作答邏輯與文法精修</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">單檔離線展示・零外部依賴</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 01 · Overview & Architecture</div>
+          <h2 class="section-title">學習痛點、系統流程與工具整合</h2>
+          <p class="section-desc">解決理工科「公式背不完、卡題沒人問、微積分與物理各念各的、英文考卷寫不順」四大備考瓶頸。</p>
+        </div>
+      </div>
+
+      <!-- Pain Points -->
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon" style="background: var(--rose-soft); color: var(--rose);">⚡</div>
+          <h3>跨科知識斷裂</h3>
+          <p>微積分與普物分開背誦，難以把導數、積分直覺連結到加速度、功、轉動慣量與簡諧運動。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon" style="background: var(--cyan-soft); color: var(--cyan);">💬</div>
+          <h3>深夜卡題無人引導</h3>
+          <p>讀書遇到推導卡關時，搜尋解答常跳步驟；一般聊天機器人缺乏針對手機版數學排版與長期脈絡記憶。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon" style="background: var(--violet-soft); color: var(--violet);">🧩</div>
+          <h3>筆記零散無法沉澱</h3>
+          <p>截圖、對話紀錄與講義四散在不同平台，考前無法快速俯瞰單元關聯與高頻考點。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon" style="background: var(--amber-soft); color: var(--amber);">✍️</div>
+          <h3>英文申論推導失分</h3>
+          <p>原文書與全英文考題要求撰寫推導說明，中式直譯與因果跳躍常讓原本會算的題目慘遭扣分。</p>
+        </div>
+      </div>
+
+      <!-- System Flow Architecture -->
+      <div class="card arch-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-size:17px;">全流程備考系統架構圖（點擊階段可跳轉對應互動區塊）</h3>
+            <p style="font-size:13px; color:var(--text-3);">從課前預習、日常解題、知識圖譜建構到英文考前輸出的一條龍 AI 工作流</p>
+          </div>
+          <span class="tag-chip">Closed-Loop Learning Pipeline</span>
+        </div>
+
+        <div class="arch-flow">
+          <a class="arch-step" href="#sec-overview">
+            <div class="arch-step-num"><span>STEP 01</span><span>→</span></div>
+            <h4>教材考點梳理</h4>
+            <p>匯入原文課本與投影片，自動生成單元大綱、重點提問與雙人語音複習。</p>
+            <span class="arch-tag">NotebookLM</span>
+          </a>
+          <a class="arch-step" href="#sec-line">
+            <div class="arch-step-num"><span>STEP 02</span><span>→</span></div>
+            <h4>即時多輪解題</h4>
+            <p>隨時在 LINE 發問，保留多輪對話記憶並以手機友善 Unicode 公式逐步講解。</p>
+            <span class="arch-tag" style="background:var(--emerald-soft); color:var(--emerald);">LINE + Gemini</span>
+          </a>
+          <a class="arch-step" href="#sec-graph">
+            <div class="arch-step-num"><span>STEP 03</span><span>→</span></div>
+            <h4>知識圖譜沉澱</h4>
+            <p>將解題精華轉存 Markdown，用 [[雙向連結]] 打通微積分與普物跨科關聯。</p>
+            <span class="arch-tag" style="background:var(--violet-soft); color:var(--violet);">Obsidian</span>
+          </a>
+          <a class="arch-step" href="#sec-writing">
+            <div class="arch-step-num"><span>STEP 04</span><span>→</span></div>
+            <h4>全英文作答精修</h4>
+            <p>先用 Gemini 強化推導邏輯，再經 Grammarly 精修學術文法與專業語氣。</p>
+            <span class="arch-tag" style="background:var(--amber-soft); color:var(--amber);">Gemini + Grammarly</span>
+          </a>
+          <a class="arch-step" href="#sec-controls">
+            <div class="arch-step-num"><span>STEP 05</span><span>→</span></div>
+            <h4>專注音景輔助</h4>
+            <p>以 SUNO 生成無歌詞 Lo-Fi 學習配樂，降低備考焦慮並維持專注節奏。</p>
+            <span class="arch-tag" style="background:var(--rose-soft); color:var(--rose);">SUNO AI</span>
+          </a>
+          <a class="arch-step" href="#sec-controls">
+            <div class="arch-step-num"><span>STEP 06</span><span>✓</span></div>
+            <h4>版本控制與展示</h4>
+            <p>透過代理人編程快速迭代展示網頁與程式碼，並由 GitHub 託管開源保存。</p>
+            <span class="arch-tag">Agentic Coding + GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Course Tools Integration Table -->
+      <div class="card">
+        <h3 style="font-size:17px; margin-bottom:4px;">課程 AI 工具整合對照表</h3>
+        <p style="font-size:13px; color:var(--text-3);">完整對應本學期所學 7 項核心工具，各自發揮專長且資料無縫銜接</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">課程工具</th>
+                <th style="width: 17%;">系統定位</th>
+                <th style="width: 34%;">備考流程中的具體應用</th>
+                <th style="width: 30%;">解決的痛點與具體產出</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tool-badge" style="background:var(--emerald-soft); color:var(--emerald);">LINE Bot + Gemini API</span></td>
+                <td>24 小時隨身解題助教</td>
+                <td>以 Google Apps Script 串接 Gemini API 與 PropertiesService 記憶機制，支援 Unicode 數學排版與「清除記憶」指令。</td>
+                <td>解決深夜無人解惑痛點；產出 <code>line-bot/Code.gs</code> 與即時互動助教。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:var(--cyan-soft); color:var(--cyan);">NotebookLM</span></td>
+                <td>原文講義與考點梳理</td>
+                <td>匯入微積分、普物原文章節與期中考古題，萃取高頻考點摘要並生成通勤聽的 Audio Overview。</td>
+                <td>縮短原文書閱讀時間；快速建立各章節初始知識骨架。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:var(--violet-soft); color:var(--violet);">Obsidian</span></td>
+                <td>雙向連結知識圖譜庫</td>
+                <td>將核心觀念與 LaTeX 公式整理為 Markdown，透過 <code>[[雙向連結]]</code> 與 <code>#標籤</code> 在 Graph View 呈現跨科網路。</td>
+                <td>打通微積分與普物關聯；產出 <code>obsidian-vault/</code>（11 篇互連筆記）。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:var(--amber-soft); color:var(--amber);">Grammarly</span></td>
+                <td>全英文作答文法精修</td>
+                <td>針對 Gemini 邏輯優化後的英文推導草稿，精修冠詞、時態、連接詞與學術寫作語氣。</td>
+                <td>降低原文考題表達扣分；產出三階段 Before/After 精修對照。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:rgba(148,163,184,0.16); color:#e2e8f0;">GitHub</span></td>
+                <td>專題版本控制與開源</td>
+                <td>統一管理展示網頁、Obsidian 知識庫、去敏版 GAS 程式碼與簡報逐字稿，確保金鑰不外洩。</td>
+                <td>建立可複製的開源專題作品集；支援 GitHub Pages 一鍵發布。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:var(--rose-soft); color:var(--rose);">SUNO</span></td>
+                <td>客製化專注學習音景</td>
+                <td>生成純器樂 Lo-Fi / Ambient 專注背景音，融入展示控制列營造沉浸式學習與現場簡報氛圍。</td>
+                <td>降低刷題壓力並提升現場展示質感；支援即時載入 <code>.mp3</code> 播放。</td>
+              </tr>
+              <tr>
+                <td><span class="tool-badge" style="background:rgba(56,189,248,0.18); color:#7dd3fc;">代理人編程 (Agentic)</span></td>
+                <td>系統整合與介面建構</td>
+                <td>透過 AI 編程代理協作生成離線互動網頁、知識圖譜引擎、LINE Bot 腳本與完整專案文件。</td>
+                <td>大幅縮短跨工具開發週期，實現高質感可互動的筆電展示成品。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 2：LINE 助教模擬與 QR Code 預留區 ==================== -->
+    <section id="sec-line">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 02 · Interactive LINE Tutor & QR Placeholder</div>
+          <h2 class="section-title">LINE AI 助教模擬器 × 現場掃描預留區</h2>
+          <p class="section-desc">點擊下方示範提問或自行輸入問題，體驗多輪對話記憶、Unicode 數學排版，並可一鍵轉出 Obsidian 格式筆記。</p>
+        </div>
+      </div>
+
+      <div class="line-grid">
+        <!-- Left: Simulator + Obsidian Export -->
+        <div>
+          <div class="phone-frame">
+            <div class="line-header">
+              <div class="line-bot-info">
+                <div class="line-avatar">AI</div>
+                <div>
+                  <div style="font-weight:700; font-size:15px;">理工備考助教（Gemini 驅動）</div>
+                  <div style="font-size:11.5px; color:var(--emerald);">● 線上模擬中 · Unicode 數學友善模式</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="mem-badge" id="memoryBadge">🧠 記憶輪數：1 / 6</span>
+                <button class="btn btn-sm" id="clearMemBtn" type="button">清除記憶</button>
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <button class="prompt-chip" type="button" data-prompt="請教我微積分分部積分：怎麼算 ∫ x·eˣ dx？">📐 微積分：分部積分 ∫x·eˣ dx</button>
+              <button class="prompt-chip" type="button" data-prompt="普通物理的斜坡滑塊題，什麼時候可以直接用機械能守恆？">⚛️ 普物：斜坡滑塊與能量守恆</button>
+              <button class="prompt-chip" type="button" data-prompt="延續剛剛的觀念，物理裡的功 W = ∫ F·dx 跟微積分基本定理有什麼關係？">🔗 多輪追問：物理×微積分關聯</button>
+              <button class="prompt-chip danger" type="button" data-prompt="清除記憶">🧹 測試指令：清除記憶</button>
+            </div>
+
+            <div class="chat-body" id="chatBody"></div>
+
+            <form class="chat-input-bar" id="chatForm">
+              <input class="chat-input" id="chatInput" type="text" placeholder="試著輸入：極限、均值定理、牛頓定律、簡諧運動、或輸入「清除記憶」..." autocomplete="off" />
+              <button class="btn btn-primary" type="submit">送出</button>
+            </form>
+          </div>
+
+          <!-- Instant Obsidian Note Export Preview -->
+          <div class="obsidian-preview" id="obsidianPreview">
+            <div class="obsidian-preview-head">
+              <div>
+                <strong style="color:var(--violet); font-size:14px;">📝 一鍵轉 Obsidian 筆記預覽</strong>
+                <span id="obsidianFilename" style="font-size:12px; color:var(--text-3); margin-left:8px;">點擊上方任一助教回覆的「轉成 Obsidian 筆記」按鈕即可自動生成</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm" id="copyMdBtn" type="button">複製 Markdown</button>
+                <button class="btn btn-emerald btn-sm" id="downloadMdBtn" type="button">下載 .md 檔</button>
+              </div>
+            </div>
+            <pre class="md-code" id="obsidianCode">---
+title: 分部積分（Integration by Parts）解題筆記
+subject: 微積分
+tags: [微積分, 積分技巧, LINE助教匯出]
+---
+
+# 分部積分：∫ x·eˣ dx
+
+> 本筆記由 LINE AI 助教對話一鍵轉換，可直接存入 `obsidian-vault/`。
+
+## 核心公式
+$$\int u\,dv = uv - \int v\,du$$
+
+## 關聯知識節點
+- [[積分技巧（分部積分與代換法）]]
+- [[微積分基本定理]]
+- [[功與能量守恆]]</pre>
+          </div>
+        </div>
+
+        <!-- Right: QR Code Placeholder + Tech Specs -->
+        <div class="qr-card">
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <h3 style="font-size:16px;">掃描體驗 QR Code</h3>
+              <span class="tag-chip" id="qrStatusTag">已串接 · @367pgtcf</span>
+            </div>
+
+            <div class="qr-dropzone" id="qrDropzone" title="點擊或拖曳圖片更換 QR Code">
+              <div class="qr-frame" id="qrFrame">
+                <img id="qrActiveImg" src="assets/line-qr.png" alt="LINE Bot 掃描體驗 QR Code（@367pgtcf）" />
+                <div class="qr-placeholder-inner" id="qrPlaceholder" style="display:none;">
+                  <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                    <rect x="6" y="6" width="28" height="28" rx="4" stroke="#38bdf8" stroke-width="3"/>
+                    <rect x="14" y="14" width="12" height="12" rx="2" fill="#38bdf8"/>
+                    <rect x="62" y="6" width="28" height="28" rx="4" stroke="#a78bfa" stroke-width="3"/>
+                    <rect x="70" y="14" width="12" height="12" rx="2" fill="#a78bfa"/>
+                    <rect x="6" y="62" width="28" height="28" rx="4" stroke="#34d399" stroke-width="3"/>
+                    <rect x="14" y="70" width="12" height="12" rx="2" fill="#34d399"/>
+                    <rect x="44" y="44" width="10" height="10" rx="2" fill="#94a3b8"/>
+                    <rect x="60" y="44" width="10" height="10" rx="2" fill="#38bdf8" fill-opacity="0.7"/>
+                    <rect x="76" y="44" width="12" height="10" rx="2" fill="#94a3b8" fill-opacity="0.6"/>
+                    <rect x="44" y="60" width="10" height="12" rx="2" fill="#a78bfa" fill-opacity="0.7"/>
+                    <rect x="60" y="64" width="14" height="10" rx="2" fill="#34d399" fill-opacity="0.7"/>
+                    <rect x="78" y="74" width="10" height="14" rx="2" fill="#38bdf8"/>
+                    <rect x="44" y="78" width="26" height="10" rx="2" fill="#94a3b8" fill-opacity="0.5"/>
+                  </svg>
+                  <div style="font-size:13px; font-weight:700; color:var(--text-1);">LINE Bot QR Code 預留框</div>
+                  <div style="font-size:11.5px; color:var(--text-3);">待補素材：<code>assets/line-qr.png</code></div>
+                </div>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:var(--emerald); margin-bottom:4px;">LINE 官方帳號 ID：<code>@367pgtcf</code>（AI助教）</div>
+              <div class="qr-hint">手機掃描即可實測微積分／普物解題與「清除記憶」；也可點選下方按鈕即時替換 QR 圖片</div>
+              <input type="file" id="qrFileInput" accept="image/*" hidden />
+              <div class="qr-actions">
+                <button class="btn btn-primary btn-sm" id="uploadQrBtn" type="button">📷 更換 QR Code 圖片</button>
+                <button class="btn btn-sm" id="resetQrBtn" type="button" style="display:none;">恢復預設 QR Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:10px;">後端實作亮點（<code>line-bot/Code.gs</code>）</h3>
+            <ul class="exam-list">
+              <li><strong>多輪對話記憶</strong>：使用 GAS <code>PropertiesService</code> 依 <code>userId</code> 儲存最近 6 輪對話，自動控制容量上限。</li>
+              <li><strong>一鍵重置上下文</strong>：輸入「<code>清除記憶</code>」即時清空歷史，切換微積分／普物科目不串題。</li>
+              <li><strong>LINE Unicode 數學排版</strong>：透過 System Prompt 禁用原始 LaTeX 反斜線，改以 <code>∫、Δ、θ、x²、→</code> 清晰呈現。</li>
+              <li><strong>安全去敏規範</strong>：專案內金鑰統一以 <code>YOUR_LINE_CHANNEL_ACCESS_TOKEN</code> 與 <code>YOUR_GEMINI_API_KEY</code> 佔位。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 3：知識圖譜互動預覽 ==================== -->
+    <section id="sec-graph">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 03 · Interactive Knowledge Graph</div>
+          <h2 class="section-title">微積分 × 普通物理 互動知識圖譜預覽</h2>
+          <p class="section-desc">完整對應 <code>obsidian-vault/</code> 內的 11 篇筆記。可拖曳任意節點調整位置，點擊節點即時檢視核心公式、常見考點與跨科雙向連結。</p>
+        </div>
+      </div>
+
+      <div class="graph-toolbar">
+        <div class="filter-group" id="graphFilters">
+          <button class="filter-btn active" type="button" data-filter="all">全部節點 (11)</button>
+          <button class="filter-btn" type="button" data-filter="calc">微積分 (5)</button>
+          <button class="filter-btn" type="button" data-filter="phys">普通物理 (5)</button>
+          <button class="filter-btn" type="button" data-filter="cross">突顯跨科橋接</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:12.5px; color:var(--text-3);">💡 提示：拖曳圓點可移動節點，點擊圓點可查看公式</span>
+          <button class="btn btn-sm" id="resetGraphBtn" type="button">↺ 重置佈局</button>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <div class="graph-stage" id="graphStage">
+          <svg id="graphSvg" viewBox="0 0 820 520" role="img" aria-label="微積分與普通物理互動知識圖譜">
+            <defs>
+              <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="edgesLayer"></g>
+            <g id="nodesLayer"></g>
+          </svg>
+          <div class="graph-legend">
+            <span><i class="legend-dot" style="background:var(--amber);"></i>總覽索引</span>
+            <span><i class="legend-dot" style="background:var(--cyan);"></i>微積分 (5)</span>
+            <span><i class="legend-dot" style="background:var(--violet);"></i>普通物理 (5)</span>
+            <span><i class="legend-dot" style="background:var(--emerald);"></i>虛線：跨科連結</span>
+          </div>
+        </div>
+
+        <aside class="card node-detail" id="nodeDetailCard">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 4：全英文作答三階段精修對照 ==================== -->
+    <section id="sec-writing">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 04 · 3-Stage Academic English Refinement</div>
+          <h2 class="section-title">全英文作答三階段精修對照</h2>
+          <p class="section-desc">針對原文考題的申論與推導題，展示「原始草稿 → Gemini 邏輯優化 → Grammarly 文法精修」的 Before / After 高亮對照。</p>
+        </div>
+        <div class="filter-group" id="writingTopicBtns">
+          <button class="filter-btn active" type="button" data-topic="phys">題目 A：普通物理（能量守恆推導）</button>
+          <button class="filter-btn" type="button" data-topic="calc">題目 B：微積分（均值定理證明）</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="writingPromptBox" style="padding:12px 16px; border-radius:12px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); margin-bottom:16px; font-size:13.5px;"></div>
+
+        <div class="stage-tabs" id="stageTabs">
+          <button class="stage-tab active" type="button" data-stage="0">
+            <div class="stage-num">STAGE 01 · BASELINE</div>
+            <div class="stage-name">原始草稿（Original Draft）</div>
+            <div class="stage-sub">學生初稿診斷：標註中式直譯、假設缺漏與文法錯誤</div>
+          </button>
+          <button class="stage-tab" type="button" data-stage="1">
+            <div class="stage-num">STAGE 02 · GEMINI API</div>
+            <div class="stage-name">Gemini 邏輯優化（Logic & Structure）</div>
+            <div class="stage-sub">補齊物理/數學前提條件、因果銜接與符號定義</div>
+          </button>
+          <button class="stage-tab" type="button" data-stage="2">
+            <div class="stage-num">STAGE 03 · GRAMMARLY</div>
+            <div class="stage-name">Grammarly 文法精修（Academic Polish）</div>
+            <div class="stage-sub">精修冠詞、被動語態、時態一致與學術精煉度</div>
+          </button>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-pane">
+            <div class="diff-pane-head">
+              <span id="beforeTitle" style="color:var(--rose);">Before · 待改善原文</span>
+              <span style="font-size:11.5px; color:var(--text-3);">紅線＝刪修／黃標＝待補強</span>
+            </div>
+            <div class="diff-text" id="beforeText"></div>
+          </div>
+          <div class="diff-pane" style="border-color: rgba(52, 211, 153, 0.3);">
+            <div class="diff-pane-head">
+              <span id="afterTitle" style="color:var(--emerald);">After · 精修對照</span>
+              <span style="font-size:11.5px; color:var(--text-3);">綠底＝核心優化亮點</span>
+            </div>
+            <div class="diff-text" id="afterText"></div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div style="background:rgba(15,23,42,0.65); border:1px solid var(--border); border-radius:12px; padding:16px;">
+            <h4 style="font-size:14px; margin-bottom:10px; color:var(--cyan);">本階段批改與優化重點</h4>
+            <ul class="exam-list" id="stageNotesList"></ul>
+          </div>
+          <div style="background:rgba(15,23,42,0.65); border:1px solid var(--border); border-radius:12px; padding:16px;">
+            <h4 style="font-size:14px; margin-bottom:12px; color:var(--violet);">作答品質指標變化</h4>
+            <div class="meter-row">
+              <div class="meter-label"><span>推導邏輯完整度（Logic & Rigor）</span><strong id="mLogicVal">45%</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mLogicBar" style="width:45%;"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>理工術語精準度（Terminology）</span><strong id="mTermVal">50%</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mTermBar" style="width:50%;"></div></div>
+            </div>
+            <div class="meter-row" style="margin-bottom:0;">
+              <div class="meter-label"><span>英文學術流暢度（Academic Fluency）</span><strong id="mGramVal">42%</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mGramBar" style="width:42%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 5：展示控制列 ==================== -->
+    <section id="sec-controls">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 05 · Live Presentation Deck Controls</div>
+          <h2 class="section-title">筆電現場展示控制列</h2>
+          <p class="section-desc">專為不印海報、筆電現場實機展示設計：一鍵全螢幕、GitHub 專案連結設定，以及內建柔和背景音／SUNO 音檔即時播放。</p>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <!-- Fullscreen Control -->
+        <div class="control-box">
+          <div>
+            <h3>🖥️ 全螢幕展示模式</h3>
+            <p>一鍵隱藏瀏覽器網址列與分頁，以最佳 16:9 視野向老師與同學簡報。快捷鍵：按 <code>F</code> 切換全螢幕，按 <code>1</code>～<code>5</code> 快速跳轉區塊。</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="mainFullscreenBtn" type="button">⛶ 進入全螢幕展示</button>
+            <button class="btn" id="scrollTopBtn" type="button">↑ 回到頁首總覽</button>
+          </div>
+        </div>
+
+        <!-- GitHub Link -->
+        <div class="control-box">
+          <div>
+            <h3>🐙 GitHub 專案倉庫</h3>
+            <p>已開源託管完整展示網頁、Obsidian 知識庫與去敏版 LINE Bot 程式碼，現場可一鍵開啟檢視。</p>
+            <div class="github-edit-row">
+              <input class="text-input" id="githubUrlInput" type="url" value="https://github.com/s6a1m3/ai-study-system" placeholder="https://github.com/s6a1m3/ai-study-system" />
+              <button class="btn btn-sm" id="saveGithubBtn" type="button">套用</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span id="githubStatus" style="font-size:12px; color:var(--emerald);">已連結：https://github.com/s6a1m3/ai-study-system</span>
+            <button class="btn btn-emerald btn-sm" id="openGithubBtn" type="button">開啟 GitHub ↗</button>
+          </div>
+        </div>
+
+        <!-- Ambient Audio / SUNO .mp3 Player -->
+        <div class="control-box">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <h3>🎵 專注背景音 / SUNO .mp3</h3>
+              <div class="audio-bars" id="audioBars" aria-hidden="true">
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+              </div>
+            </div>
+            <p id="audioTrackName">目前音源：內建柔和專注音景（Web Audio 合成，離線免音檔）</p>
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <span style="font-size:12px; color:var(--text-3);">音量</span>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.35" style="flex:1; accent-color:var(--cyan);" />
+              <span id="volumeText" style="font-size:12px; color:var(--text-2); width:34px; text-align:right;">35%</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="playAudioBtn" type="button">▶ 播放背景音</button>
+              <button class="btn btn-sm" id="uploadAudioBtn" type="button">📂 上傳 SUNO .mp3</button>
+              <button class="btn btn-sm" id="useSynthBtn" type="button" style="display:none;">切回內建音景</button>
+              <input type="file" id="audioFileInput" accept="audio/*" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Compact Presentation Dock -->
+  <div class="floating-dock" role="toolbar" aria-label="快速展示控制列">
+    <span class="dock-status" id="dockSectionLabel">01 總覽架構</span>
+    <span class="dock-divider"></span>
+    <button class="btn btn-sm" id="dockAudioBtn" type="button">▶ 背景音</button>
+    <button class="btn btn-sm" id="dockFullscreenBtn" type="button">⛶ 全螢幕</button>
+    <a class="btn btn-sm" href="#sec-controls">⚙ 控制面板</a>
+  </div>
+
+  <!-- Hidden HTML5 Audio element for uploaded SUNO mp3 -->
+  <audio id="customAudio" loop></audio>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================== Toast Helper ======================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /* ======================== Section Scroll-Spy & Shortcuts ======================== */
+      const sections = Array.from(document.querySelectorAll('main section'));
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const dockSectionLabel = document.getElementById('dockSectionLabel');
+      const sectionLabels = {
+        'sec-overview': '01 總覽架構',
+        'sec-line': '02 LINE 助教',
+        'sec-graph': '03 知識圖譜',
+        'sec-writing': '04 英文精修',
+        'sec-controls': '05 展示控制'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navPills.forEach((p) => p.classList.toggle('active', p.dataset.sec === id));
+            if (sectionLabels[id]) dockSectionLabel.textContent = sectionLabels[id];
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+      sections.forEach((s) => observer.observe(s));
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+        const map = { '1': 'sec-overview', '2': 'sec-line', '3': 'sec-graph', '4': 'sec-writing', '5': 'sec-controls' };
+        if (map[e.key]) {
+          const el = document.getElementById(map[e.key]);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      /* ======================== Section 2: LINE Bot Simulator ======================== */
+      const chatBody = document.getElementById('chatBody');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const memoryBadge = document.getElementById('memoryBadge');
+      const clearMemBtn = document.getElementById('clearMemBtn');
+      const obsidianCode = document.getElementById('obsidianCode');
+      const obsidianFilename = document.getElementById('obsidianFilename');
+      const copyMdBtn = document.getElementById('copyMdBtn');
+      const downloadMdBtn = document.getElementById('downloadMdBtn');
+
+      let memoryHistory = [];
+      let currentExportMd = obsidianCode.textContent;
+      let currentExportName = '分部積分-解題筆記.md';
+
+      function updateMemoryBadge() {
+        memoryBadge.textContent = `🧠 記憶輪數：${memoryHistory.length} / 6`;
+      }
+
+      function buildBotReply(userText) {
+        const text = userText.trim();
+        const lower = text.toLowerCase();
+
+        if (text === '清除記憶' || text === '重置對話' || lower === '/clear') {
+          memoryHistory = [];
+          updateMemoryBadge();
+          return {
+            isSystemReset: true,
+            reply: '🧹 已成功清除你的多輪對話記憶！\n\nPropertiesService 內的歷史脈絡已歸零，現在可以安心切換全新科目或章節發問囉。',
+            mdTitle: null
+          };
+        }
+
+        const prevContext = memoryHistory.length > 0 ? memoryHistory[memoryHistory.length - 1].topic : '';
+
+        if (text.includes('分部積分') || lower.includes('eˣ') || lower.includes('e^x')) {
+          return {
+            topic: '微積分・分部積分',
+            reply:
+`📐【微積分｜分部積分法（Integration by Parts）】
+
+核心公式：
+  ∫ u dv = u·v − ∫ v du
+
+使用 LIATE 優先順序選 u（多項式 x 優先於指數 eˣ）：
+① 令 u = x  ⇒  du = dx
+② 令 dv = eˣ dx  ⇒  v = eˣ
+
+代入公式：
+  ∫ x·eˣ dx = x·eˣ − ∫ eˣ dx
+             = x·eˣ − eˣ + C
+             = eˣ(x − 1) + C
+
+⚠️ 常見考點：別忘了最後的積分常數 + C，且每次分部後檢查 ∫ v du 是否比原式更簡單！`,
+            mdTitle: '分部積分-x乘e的x次方.md',
+            mdContent:
+`---
+title: 分部積分實戰：∫ x·eˣ dx
+subject: 微積分
+tags: [微積分, 積分技巧, LINE助教匯出]
+---
+
+# 分部積分：$\\int x e^x \\, dx$
+
+## 核心觀念與公式
+$$\\int u \\, dv = uv - \\int v \\, du$$
+
+依據 **LIATE 原則**，選擇代數函數 $u = x$、指數函數 $dv = e^x dx$。
+
+## 推導步驟
+1. 令 $u = x \\Rightarrow du = dx$
+2. 令 $dv = e^x dx \\Rightarrow v = e^x$
+3. 代入公式：
+$$\\int x e^x \\, dx = x e^x - \\int e^x \\, dx = e^x(x - 1) + C$$
+
+## 雙向連結
+- [[積分技巧（分部積分與代換法）]]
+- [[微積分基本定理]]
+- [[導數與微分規則]]`
+          };
+        }
+
+        if (text.includes('斜坡') || text.includes('能量守恆') || text.includes('滑塊')) {
+          return {
+            topic: '普通物理・功與能量守恆',
+            reply:
+`⚛️【普通物理｜機械能守恆判斷指南】
+
+什麼時候可直接套用 K₁ + U₁ = K₂ + U₂？
+✅ 系統內「非保守力做功總和 W_nc = 0」
+
+以斜坡滑塊為例：
+① 正向力 N 永遠垂直位移 dr ⇒ W_N = ∫ N·dr = 0
+② 若斜面「光滑無摩擦」（f = 0），只剩保守力（重力）做功：
+   ½·m·v₁² + m·g·h₁ = ½·m·v₂² + m·g·h₂
+③ 若斜面粗糙有動摩擦力 f_k，改用廣義功能定理：
+   ΔK + ΔU = W_nc = −f_k · d
+
+💡 考試速解：只問「初末速率與高度」不問時間 → 優先用能量守恆，比牛頓定律快 2 倍！`,
+            mdTitle: '普物-斜坡滑塊與機械能守恆.md',
+            mdContent:
+`---
+title: 斜坡滑塊與機械能守恆判別
+subject: 普通物理
+tags: [普通物理, 功與能量守恆, LINE助教匯出]
+---
+
+# 斜坡滑塊與機械能守恆
+
+## 成立條件
+當非保守力總功 $W_{nc} = 0$（光滑斜面且正向力 $N \\perp d\\vec{r}$）時：
+$$K_1 + U_1 = K_2 + U_2 \\implies \\frac{1}{2}mv_1^2 + mgh_1 = \\frac{1}{2}mv_2^2 + mgh_2$$
+
+## 含摩擦力時（廣義功能定理）
+$$\\Delta K + \\Delta U = W_{nc} = -f_k d$$
+
+## 雙向連結
+- [[功與能量守恆]]
+- [[牛頓運動定律]]
+- [[微積分基本定理]]`
+          };
+        }
+
+        if (text.includes('關聯') || text.includes('基本定理') || text.includes('延續')) {
+          const ctxLine = prevContext
+            ? `🧠（已接續前文脈絡：${prevContext}）\n\n`
+            : '🧠（跨科橋接解析模式）\n\n';
+          return {
+            topic: '跨科橋接・微積分基本定理 × 功與能量',
+            reply:
+`${ctxLine}🔗【微積分基本定理 × 物理做功】
+
+在普通物理中，變力做功定義為定積分：
+  W = ∫[x₁→x₂] F(x) dx
+
+當 F(x) 為保守力時，存在位能函數 U(x) 滿足：
+  F(x) = −dU/dx
+
+套用「微積分基本定理（FTC）」：
+  W = ∫[x₁→x₂] (−dU/dx) dx = −[ U(x₂) − U(x₁) ] = −ΔU
+
+✨ 關鍵洞見：
+這正是為什麼保守力做功「與路徑無關，只取決於起終點」——物理的能量守恆，本質上就是微積分基本定理在力學上的完美展現！`,
+            mdTitle: '跨科連結-微積分基本定理與保守力做功.md',
+            mdContent:
+`---
+title: 跨科橋接：微積分基本定理與保守力做功
+subject: 跨科整合
+tags: [微積分, 普通物理, 跨科連結, LINE助教匯出]
+---
+
+# 微積分基本定理 × 保守力做功
+
+## 核心推導
+若 $F(x) = -\\frac{dU}{dx}$ 為保守力，依微積分基本定理：
+$$W = \\int_{x_1}^{x_2} F(x)\\,dx = -\\int_{x_1}^{x_2} \\frac{dU}{dx}\\,dx = -(U(x_2) - U(x_1)) = -\\Delta U$$
+
+## 雙向連結
+- [[微積分基本定理]]
+- [[功與能量守恆]]
+- [[積分技巧（分部積分與代換法）]]`
+          };
+        }
+
+        if (text.includes('簡諧') || text.includes('彈簧')) {
+          return {
+            topic: '普通物理・簡諧運動',
+            reply:
+`🌀【普通物理｜簡諧運動（SHM）】
+
+由虎克定律與牛頓第二定律：
+  F = −k·x = m·(d²x/dt²)
+  ⇒ d²x/dt² + ω²·x = 0，其中 ω = √(k/m)
+
+通解為：
+  x(t) = A·cos(ωt + φ)
+  v(t) = dx/dt = −A·ω·sin(ωt + φ)
+  a(t) = dv/dt = −ω²·x(t)
+
+📌 考點提醒：平衡點（x = 0）速度最大、加速度為 0；端點（x = ±A）速度為 0、加速度最大！`,
+            mdTitle: '普物-簡諧運動微分方程與解.md',
+            mdContent:
+`---
+title: 簡諧運動（SHM）核心公式
+subject: 普通物理
+tags: [普通物理, 簡諧運動, LINE助教匯出]
+---
+
+# 簡諧運動（SHM）
+
+$$\\frac{d^2 x}{dt^2} + \\omega^2 x = 0, \\quad \\omega = \\sqrt{\\frac{k}{m}}$$
+$$x(t) = A\\cos(\\omega t + \\phi), \\quad T = 2\\pi\\sqrt{\\frac{m}{k}}$$
+
+## 雙向連結
+- [[簡諧運動]]
+- [[導數與微分規則]]
+- [[牛頓運動定律]]`
+          };
+        }
+
+        return {
+          topic: '理工概念引導',
+          reply:
+`🤖 收到你的提問：「${text}」${prevContext ? `\n（已參考上一輪「${prevContext}」記憶脈絡）` : ''}
+
+建議採用「三步解題檢核法」：
+① 確認條件：列出已知變數、邊界條件與適用定理（例如連續可微、或系統無外力/無摩擦）。
+② 建立方程式：微積分確認微分／積分形式；普物先畫自由體圖（FBD）再列 ΣF = m·a 或 ΔE = W_nc。
+③ 檢查因次與極端值：確認單位一致，並代入邊界值驗證合理性。
+
+💡 你可以試著點擊上方快速情境，或問我「分部積分」、「能量守恆」、「簡諧運動」看完整推導！`,
+          mdTitle: '理工備考-解題思路筆記.md',
+          mdContent:
+`---
+title: 理工備考解題紀錄：${text.slice(0, 18)}
+subject: 理工綜合
+tags: [理工備考, LINE助教匯出]
+---
+
+# 問題紀錄：${text}
+
+## 解題三步檢核
+1. 確認適用前提與邊界條件
+2. 繪製受力圖或列出微積分模型
+3. 進行因次分析與極端值驗算
+
+## 雙向連結
+- [[00-理工備考總覽]]
+- [[導數與微分規則]]
+- [[牛頓運動定律]]`
+        };
+      }
+
+      function appendMessage(role, text, exportMeta) {
+        const row = document.createElement('div');
+        row.className = `msg-row ${role}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        meta.textContent = role === 'user' ? `你 · ${timeStr}` : `理工備考助教 · ${timeStr}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = text;
+
+        row.appendChild(meta);
+        row.appendChild(bubble);
+
+        if (role === 'bot' && exportMeta && exportMeta.mdTitle) {
+          const actions = document.createElement('div');
+          actions.className = 'bubble-actions';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-emerald btn-sm';
+          btn.textContent = '✨ 一鍵轉 Obsidian 筆記';
+          btn.addEventListener('click', () => {
+            currentExportMd = exportMeta.mdContent;
+            currentExportName = exportMeta.mdTitle;
+            obsidianCode.textContent = currentExportMd;
+            obsidianFilename.textContent = `已生成：${currentExportName}`;
+            document.getElementById('obsidianPreview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast(`已轉換為 Obsidian 筆記：${currentExportName}`);
+          });
+          actions.appendChild(btn);
+          row.appendChild(actions);
+        }
+
+        chatBody.appendChild(row);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      function sendUserMessage(text) {
+        if (!text.trim()) return;
+        appendMessage('user', text);
+
+        const typingRow = document.createElement('div');
+        typingRow.className = 'msg-row bot';
+        typingRow.innerHTML = '<div class="msg-meta">理工備考助教 · 思考中...</div><div class="bubble" style="color:var(--text-3);">正在套用 System Prompt 與多輪記憶脈絡推導中...</div>';
+        chatBody.appendChild(typingRow);
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        setTimeout(() => {
+          typingRow.remove();
+          const res = buildBotReply(text);
+          if (!res.isSystemReset) {
+            memoryHistory.push({ q: text, topic: res.topic });
+            if (memoryHistory.length > 6) memoryHistory.shift();
+            updateMemoryBadge();
+          }
+          appendMessage('bot', res.reply, res);
+        }, 420);
+      }
+
+      // Initial welcome dialogue
+      memoryHistory.push({ q: '初始歡迎', topic: '系統就緒' });
+      updateMemoryBadge();
+      appendMessage('bot',
+        '👋 嗨！我是你的「微積分 × 普通物理」LINE AI 助教。\n\n你可以點擊上方的示範情境按鈕，體驗：\n① 手機友善 Unicode 數學公式排版\n② 多輪追問上下文記憶（PropertiesService）\n③ 一鍵將解題紀錄轉成 Obsidian [[雙向連結]] 筆記！',
+        null
+      );
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value;
+        if (!val.trim()) return;
+        chatInput.value = '';
+        sendUserMessage(val);
+      });
+
+      document.querySelectorAll('.prompt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => sendUserMessage(chip.dataset.prompt));
+      });
+
+      clearMemBtn.addEventListener('click', () => sendUserMessage('清除記憶'));
+
+      copyMdBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentExportMd);
+          showToast('已複製 Obsidian Markdown 到剪貼簿！');
+        } catch (err) {
+          showToast('已選取 Markdown 內容（請按 Ctrl+C 複製）');
+        }
+      });
+
+      downloadMdBtn.addEventListener('click', () => {
+        const blob = new Blob([currentExportMd], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = currentExportName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已下載 ${currentExportName}`);
+      });
+
+      /* ======================== QR Code Live Upload Replacement ======================== */
+      const qrDropzone = document.getElementById('qrDropzone');
+      const qrFrame = document.getElementById('qrFrame');
+      const qrActiveImg = document.getElementById('qrActiveImg');
+      const qrPlaceholder = document.getElementById('qrPlaceholder');
+      const qrFileInput = document.getElementById('qrFileInput');
+      const uploadQrBtn = document.getElementById('uploadQrBtn');
+      const resetQrBtn = document.getElementById('resetQrBtn');
+      const qrStatusTag = document.getElementById('qrStatusTag');
+      let qrObjectUrl = null;
+      const defaultQrSrc = 'assets/line-qr.png';
+
+      if (qrActiveImg) {
+        qrActiveImg.addEventListener('error', () => {
+          qrActiveImg.style.display = 'none';
+          qrPlaceholder.style.display = 'flex';
+          qrStatusTag.textContent = '預留區塊';
+        });
+      }
+
+      function applyQrImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('請選擇圖片檔案（PNG / JPG / WebP）');
+          return;
+        }
+        if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+        qrObjectUrl = URL.createObjectURL(file);
+        qrActiveImg.src = qrObjectUrl;
+        qrActiveImg.style.display = 'block';
+        qrPlaceholder.style.display = 'none';
+        resetQrBtn.style.display = 'inline-flex';
+        qrStatusTag.textContent = '已載入自訂 QR';
+        showToast(`已即時替換 QR Code：${file.name}`);
+      }
+
+      uploadQrBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        qrFileInput.click();
+      });
+      qrDropzone.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        qrFileInput.click();
+      });
+      qrFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) applyQrImage(e.target.files[0]);
+      });
+      qrDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        qrDropzone.classList.add('dragover');
+      });
+      qrDropzone.addEventListener('dragleave', () => qrDropzone.classList.remove('dragover'));
+      qrDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        qrDropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) applyQrImage(e.dataTransfer.files[0]);
+      });
+      resetQrBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (qrObjectUrl) { URL.revokeObjectURL(qrObjectUrl); qrObjectUrl = null; }
+        qrActiveImg.src = defaultQrSrc;
+        qrActiveImg.style.display = 'block';
+        qrPlaceholder.style.display = 'none';
+        resetQrBtn.style.display = 'none';
+        qrStatusTag.textContent = '已串接 · @367pgtcf';
+        qrFileInput.value = '';
+        showToast('已恢復官方 LINE Bot QR Code（@367pgtcf）');
+      });
+
+      /* ======================== Section 3: Interactive Knowledge Graph ======================== */
+      const graphNodesInit = [
+        {
+          id: 'overview', label: '00-理工備考總覽', short: '備考總覽', group: 'hub', x: 410, y: 260, r: 28,
+          summary: '統整微積分與普通物理 10 大核心章節的總導覽索引，串聯「數學工具」與「物理定律」的跨科知識網。',
+          formulas: ['數學模型（微積分） ⇄ 物理規律（普通物理）', '瞬時變化率 d/dt  |  累積效應 ∫(·)dx'],
+          exams: ['建立每週複習閉環：NotebookLM → LINE 助教 → Obsidian 圖譜', '優先掌握 4 條跨科主幹：導數×力學、積分×功與轉動慣量'],
+          tags: ['#理工備考', '#總覽', '#知識圖譜']
+        },
+        {
+          id: 'limit', label: '極限與連續', short: '極限與連續', group: 'calc', x: 145, y: 115, r: 22,
+          summary: '微積分的地基：刻畫函數趨近某一點的行為，並以極限定義函數在該點是否連續無斷裂。',
+          formulas: ['lim[x→a] f(x) = L   (ε–δ 定義)', 'lim[x→0] (sin x)/x = 1', '連續條件：lim[x→a] f(x) = f(a)'],
+          exams: ['0/0 不定型化簡（因式分解、有理化、夾擠定理）', '分段函數的左右極限與可去／跳躍間斷點判別', '中間值定理（IVT）證明方程式存在實根'],
+          tags: ['#微積分', '#極限', '#必考觀念']
+        },
+        {
+          id: 'deriv', label: '導數與微分規則', short: '導數與微分', group: 'calc', x: 255, y: 175, r: 23,
+          summary: '以差商極限定義瞬時變化率與切線斜率，是描述速度、加速度與微分方程的核心工具。',
+          formulas: ["f'(x) = lim[h→0] (f(x+h) − f(x)) / h", "連鎖律：(f(g(x)))' = f'(g(x)) · g'(x)", "乘法／除法法則：(fg)' = f'g + fg'"],
+          exams: ['隱函數微分法與對數微分法', '高階導數與泰勒展開前置技巧', '相關變化率（Related Rates）應用題'],
+          tags: ['#微積分', '#導數', '#核心公式']
+        },
+        {
+          id: 'mvt', label: '均值定理與應用', short: '均值定理', group: 'calc', x: 120, y: 265, r: 21,
+          summary: '連結函數「平均變化率」與「瞬時變化率」的橋樑，用來嚴格證明不等式、單調性與極值存在。',
+          formulas: ["f'(c) = [f(b) − f(a)] / (b − a),  c ∈ (a, b)", "羅爾定理：f(a) = f(b) ⇒ ∃c 使 f'(c) = 0", "洛必達法則：lim f(x)/g(x) = lim f'(x)/g'(x)"],
+          exams: ['檢查前提：閉區間 [a,b] 連續、開區間 (a,b) 可微', '利用 MVT 證明 sin x ≤ x 等經典不等式', '結合一階與二階導數判別極值與反曲點'],
+          tags: ['#微積分', '#定理證明', '#極值應用']
+        },
+        {
+          id: 'integ', label: '積分技巧（分部積分與代換法）', short: '積分技巧', group: 'calc', x: 155, y: 410, r: 22,
+          summary: '處理複雜不定積分與定積分的兩大主力：代換法對應連鎖律逆運算，分部積分對應乘法法則逆運算。',
+          formulas: ['代換法：∫ f(g(x)) g\'(x) dx = ∫ f(u) du', '分部積分：∫ u dv = u·v − ∫ v du', 'LIATE 優先序：對數 > 反三角 > 代數 > 三角 > 指數'],
+          exams: ['代換法做定積分時同步更換上下限', '循環型分部積分（如 ∫ eˣ sin x dx）移項求解', '連續質量分佈計算轉動慣量時常用變數變換'],
+          tags: ['#微積分', '#積分技巧', '#計算核心']
+        },
+        {
+          id: 'ftc', label: '微積分基本定理', short: '微積分基本定理', group: 'calc', x: 295, y: 365, r: 23,
+          summary: '揭示「微分」與「積分」互為逆運算的核心定理，讓面積、位移與做功可由反導函數精確求出。',
+          formulas: ['FTC I：d/dx [ ∫[a→x] f(t) dt ] = f(x)', 'FTC II：∫[a→b] f(x) dx = F(b) − F(a)', '變限積分連鎖律：f(g(x)) · g\'(x)'],
+          exams: ['上下限皆含 x 之積分求導（拆段 + 連鎖律）', '由速度函數 v(t) 積分求位移與總路徑長', '保守力做功 W = −ΔU 的數學理論基礎'],
+          tags: ['#微積分', '#核心定理', '#跨科連結']
+        },
+        {
+          id: 'newton', label: '牛頓運動定律', short: '牛頓定律', group: 'phys', x: 560, y: 145, r: 23,
+          summary: '古典力學三大基石：慣性、力與加速度的微分關係（ΣF = ma），以及作用力與反作用力。',
+          formulas: ['ΣF = dp/dt = m · a = m · (d²r/dt²)', '動摩擦力：f_k = μ_k · N  |  靜摩擦力：f_s ≤ μ_s · N', '向心加速度：a_c = v² / R'],
+          exams: ['先畫完整自由體圖（FBD），再選定合適坐標軸分解', '滑輪組、斜面連接體的張力與加速度聯立方程', '非慣性坐標系與圓周運動臨界速度'],
+          tags: ['#普通物理', '#牛頓力學', '#必考觀念']
+        },
+        {
+          id: 'energy', label: '功與能量守恆', short: '功與能量守恆', group: 'phys', x: 535, y: 375, r: 23,
+          summary: '以純量觀點描述力在空間上的累積效應，透過動能、位能與非保守力功大幅簡化力學問題。',
+          formulas: ['變力做功：W = ∫ F · dr', '功能定理：W_net = ΔK = ½mv₂² − ½mv₁²', '廣義能量守恆：ΔK + ΔU = W_nc'],
+          exams: ['判別保守力（重力、彈力）與非保守力（摩擦力）', 'F(x) = −dU/dx 與位能曲線平衡點穩定性分析', '結合圓周運動求最低點／最高點正向力'],
+          tags: ['#普通物理', '#能量守恆', '#跨科連結']
+        },
+        {
+          id: 'momentum', label: '動量與碰撞', short: '動量與碰撞', group: 'phys', x: 695, y: 265, r: 22,
+          summary: '描述力在時間上的累積（衝量），系統不受外力時總動量嚴格守恆，是分析碰撞與爆炸的首選。',
+          formulas: ['衝量-動量定理：J = ∫ F dt = Δp', '動量守恆（ΣF_ext = 0）：Σp_i = Σp_f', '一維彈性碰撞相對速率反號：v₁ − v₂ = −(v₁\' − v₂\')'],
+          exams: ['彈性碰撞（動量＋動能皆守恆）vs 完全非彈性碰撞（合體）', '質心運動定理：ΣF_ext = M · a_cm', '彈道擺兩階段拆解：先動量守恆、再機械能守恆'],
+          tags: ['#普通物理', '#動量守恆', '#碰撞模型']
+        },
+        {
+          id: 'rotation', label: '剛體轉動與轉動慣量', short: '剛體轉動', group: 'phys', x: 685, y: 405, r: 22,
+          summary: '將線運動定律全面類比至轉動世界，利用質量積分求轉動慣量 I，分析力矩、角動量與純滾動。',
+          formulas: ['轉動慣量：I = ∫ r² dm   |   平行軸定理：I = I_cm + M·d²', '轉動第二定律：Στ = I·α = dL/dt', '純滾動條件：v_cm = ω·R，K = ½Mv² + ½Iω²'],
+          exams: ['常見幾何體（實心球、圓柱、細桿）轉動慣量推導與記憶', '純滾動斜坡賽跑（比拼 I / MR² 係數）', '角動量守恆（滑冰者收手、圓盤落物碰撞）'],
+          tags: ['#普通物理', '#剛體轉動', '#積分應用']
+        },
+        {
+          id: 'shm', label: '簡諧運動', short: '簡諧運動', group: 'phys', x: 685, y: 120, r: 22,
+          summary: '當回復力與位移成正比反向時產生的週期性振動，是波動、共振與量子諧振子的基礎模型。',
+          formulas: ['微分方程：d²x/dt² + ω²·x = 0', '彈簧振子：ω = √(k/m)  |  物理擺：ω = √(mgd/I)', '總機械能：E = ½kA² = ½mv² + ½kx²'],
+          exams: ['小角度近似（sin θ ≈ θ）將單擺與物理擺化為 SHM', '利用相位與初條件求振幅 A 與初相角 φ', '最大速率 v_max = ωA 與最大加速度 a_max = ω²A'],
+          tags: ['#普通物理', '#簡諧運動', '#微分方程']
+        }
+      ];
+
+      const graphEdges = [
+        // Hub connections
+        { source: 'overview', target: 'limit' },
+        { source: 'overview', target: 'deriv' },
+        { source: 'overview', target: 'mvt' },
+        { source: 'overview', target: 'integ' },
+        { source: 'overview', target: 'ftc' },
+        { source: 'overview', target: 'newton' },
+        { source: 'overview', target: 'energy' },
+        { source: 'overview', target: 'momentum' },
+        { source: 'overview', target: 'rotation' },
+        { source: 'overview', target: 'shm' },
+        // Calculus internal
+        { source: 'limit', target: 'deriv' },
+        { source: 'limit', target: 'ftc' },
+        { source: 'deriv', target: 'mvt' },
+        { source: 'deriv', target: 'ftc' },
+        { source: 'deriv', target: 'integ' },
+        { source: 'mvt', target: 'ftc' },
+        { source: 'integ', target: 'ftc' },
+        // Physics internal
+        { source: 'newton', target: 'energy' },
+        { source: 'newton', target: 'momentum' },
+        { source: 'newton', target: 'rotation' },
+        { source: 'newton', target: 'shm' },
+        { source: 'energy', target: 'momentum' },
+        { source: 'energy', target: 'rotation' },
+        { source: 'energy', target: 'shm' },
+        { source: 'momentum', target: 'rotation' },
+        { source: 'rotation', target: 'shm' },
+        // Cross-disciplinary bridges (Calculus <-> Physics)
+        { source: 'deriv', target: 'newton', cross: true },
+        { source: 'deriv', target: 'shm', cross: true },
+        { source: 'ftc', target: 'energy', cross: true },
+        { source: 'ftc', target: 'momentum', cross: true },
+        { source: 'integ', target: 'rotation', cross: true },
+        { source: 'integ', target: 'energy', cross: true }
+      ];
+
+      const nodesState = graphNodesInit.map((n) => ({ ...n }));
+      const nodeMap = Object.fromEntries(nodesState.map((n) => [n.id, n]));
+      let selectedNodeId = 'ftc';
+      let activeFilter = 'all';
+
+      const graphSvg = document.getElementById('graphSvg');
+      const edgesLayer = document.getElementById('edgesLayer');
+      const nodesLayer = document.getElementById('nodesLayer');
+      const nodeDetailCard = document.getElementById('nodeDetailCard');
+
+      const groupColor = {
+        hub: '#fbbf24',
+        calc: '#38bdf8',
+        phys: '#a78bfa'
+      };
+
+      function getNeighbors(id) {
+        const set = new Set();
+        graphEdges.forEach((e) => {
+          if (e.source === id) set.add(e.target);
+          if (e.target === id) set.add(e.source);
+        });
+        return set;
+      }
+
+      function renderNodeDetail(id) {
+        const n = nodeMap[id];
+        if (!n) return;
+        const neighbors = Array.from(getNeighbors(id)).filter((nid) => nid !== 'overview' || id !== 'overview');
+        const subjectLabel = n.group === 'calc' ? '微積分核心單元' : (n.group === 'phys' ? '普通物理核心單元' : '總覽索引節點');
+        const badgeStyle = n.group === 'calc'
+          ? 'background:var(--cyan-soft); color:var(--cyan);'
+          : (n.group === 'phys' ? 'background:var(--violet-soft); color:var(--violet);' : 'background:var(--amber-soft); color:var(--amber);');
+
+        nodeDetailCard.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="tool-badge" style="${badgeStyle}">${subjectLabel}</span>
+            <span style="font-size:12px; color:var(--text-3);">obsidian-vault/${n.label}.md</span>
+          </div>
+          <div>
+            <h3 style="font-size:20px; margin-bottom:6px;">${n.label}</h3>
+            <p style="font-size:13.5px; color:var(--text-2);">${n.summary}</p>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--cyan); margin-bottom:6px; letter-spacing:0.06em;">核心公式</div>
+            <div class="formula-box">${n.formulas.map((f) => `<div>${f}</div>`).join('')}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--amber); margin-bottom:6px; letter-spacing:0.06em;">高頻考點與解題提醒</div>
+            <ul class="exam-list">${n.exams.map((ex) => `<li>${ex}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--violet); margin-bottom:8px; letter-spacing:0.06em;">關聯 [[雙向連結]]（點擊直接切換節點）</div>
+            <div class="link-chips">
+              ${neighbors.map((nid) => `<button class="wiki-chip" type="button" data-jump="${nid}">[[${nodeMap[nid].short}]]</button>`).join('')}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto;">
+            ${n.tags.map((t) => `<span class="tag-chip">${t}</span>`).join('')}
+          </div>
+        `;
+
+        nodeDetailCard.querySelectorAll('[data-jump]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedNodeId = btn.dataset.jump;
+            renderGraph();
+            renderNodeDetail(selectedNodeId);
+          });
+        });
+      }
+
+      let dragState = null;
+
+      function svgPoint(clientX, clientY) {
+        const rect = graphSvg.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * 820,
+          y: ((clientY - rect.top) / rect.height) * 520
+        };
+      }
+
+      function renderGraph() {
+        const neighbors = getNeighbors(selectedNodeId);
+        edgesLayer.innerHTML = '';
+        nodesLayer.innerHTML = '';
+
+        graphEdges.forEach((e) => {
+          const s = nodeMap[e.source];
+          const t = nodeMap[e.target];
+          const isConnected = (e.source === selectedNodeId || e.target === selectedNodeId);
+          let opacity = isConnected ? 0.92 : 0.22;
+          let stroke = e.cross ? '#34d399' : '#64748b';
+          let width = isConnected ? 2.4 : 1.2;
+
+          if (activeFilter === 'cross') {
+            opacity = e.cross ? 0.95 : 0.08;
+            width = e.cross ? 2.8 : 1;
+          } else if (activeFilter === 'calc') {
+            const ok = s.group !== 'phys' && t.group !== 'phys';
+            opacity = ok ? (isConnected ? 0.9 : 0.32) : 0.06;
+          } else if (activeFilter === 'phys') {
+            const ok = s.group !== 'calc' && t.group !== 'calc';
+            opacity = ok ? (isConnected ? 0.9 : 0.32) : 0.06;
+          } else if (isConnected && !e.cross) {
+            stroke = '#38bdf8';
+          }
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', s.x);
+          line.setAttribute('y1', s.y);
+          line.setAttribute('x2', t.x);
+          line.setAttribute('y2', t.y);
+          line.setAttribute('stroke', stroke);
+          line.setAttribute('stroke-width', width);
+          line.setAttribute('stroke-opacity', opacity);
+          if (e.cross) line.setAttribute('stroke-dasharray', '6 4');
+          edgesLayer.appendChild(line);
+        });
+
+        nodesState.forEach((n) => {
+          const isSel = n.id === selectedNodeId;
+          const isNbr = neighbors.has(n.id);
+          let nodeOpacity = (isSel || isNbr) ? 1 : 0.55;
+
+          if (activeFilter === 'calc' && n.group === 'phys') nodeOpacity = 0.16;
+          if (activeFilter === 'phys' && n.group === 'calc') nodeOpacity = 0.16;
+          if (activeFilter === 'cross') {
+            const inCross = graphEdges.some((e) => e.cross && (e.source === n.id || e.target === n.id));
+            nodeOpacity = inCross ? 1 : 0.22;
+          }
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+          g.setAttribute('opacity', nodeOpacity);
+          g.style.cursor = 'grab';
+
+          if (isSel) {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('r', n.r + 8);
+            halo.setAttribute('fill', groupColor[n.group]);
+            halo.setAttribute('fill-opacity', '0.18');
+            halo.setAttribute('stroke', groupColor[n.group]);
+            halo.setAttribute('stroke-width', '1.5');
+            halo.setAttribute('stroke-opacity', '0.75');
+            g.appendChild(halo);
+          }
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', n.r);
+          circle.setAttribute('fill', '#0f172a');
+          circle.setAttribute('stroke', groupColor[n.group]);
+          circle.setAttribute('stroke-width', isSel ? '3' : '2');
+          if (isSel) circle.setAttribute('filter', 'url(#glowCyan)');
+          g.appendChild(circle);
+
+          const innerDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          innerDot.setAttribute('r', n.r * 0.34);
+          innerDot.setAttribute('fill', groupColor[n.group]);
+          g.appendChild(innerDot);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('y', n.r + 17);
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('fill', isSel ? '#ffffff' : '#cbd5e1');
+          text.setAttribute('font-size', isSel ? '13' : '12');
+          text.setAttribute('font-weight', isSel ? '700' : '600');
+          text.textContent = n.short;
+          g.appendChild(text);
+
+          g.addEventListener('pointerdown', (ev) => {
+            ev.stopPropagation();
+            const pt = svgPoint(ev.clientX, ev.clientY);
+            dragState = {
+              node: n,
+              startX: pt.x,
+              startY: pt.y,
+              origX: n.x,
+              origY: n.y,
+              moved: false
+            };
+            graphSvg.setPointerCapture(ev.pointerId);
+          });
+
+          nodesLayer.appendChild(g);
+        });
+      }
+
+      graphSvg.addEventListener('pointermove', (ev) => {
+        if (!dragState) return;
+        const pt = svgPoint(ev.clientX, ev.clientY);
+        const dx = pt.x - dragState.startX;
+        const dy = pt.y - dragState.startY;
+        if (Math.hypot(dx, dy) > 4) dragState.moved = true;
+        dragState.node.x = Math.max(46, Math.min(774, dragState.origX + dx));
+        dragState.node.y = Math.max(40, Math.min(468, dragState.origY + dy));
+        renderGraph();
+      });
+
+      graphSvg.addEventListener('pointerup', () => {
+        if (!dragState) return;
+        if (!dragState.moved) {
+          selectedNodeId = dragState.node.id;
+          renderGraph();
+          renderNodeDetail(selectedNodeId);
+        }
+        dragState = null;
+      });
+
+      document.querySelectorAll('#graphFilters .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#graphFilters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          renderGraph();
+        });
+      });
+
+      document.getElementById('resetGraphBtn').addEventListener('click', () => {
+        graphNodesInit.forEach((init, i) => {
+          nodesState[i].x = init.x;
+          nodesState[i].y = init.y;
+        });
+        renderGraph();
+        showToast('已重置知識圖譜節點佈局');
+      });
+
+      renderGraph();
+      renderNodeDetail(selectedNodeId);
+
+      /* ======================== Section 4: 3-Stage English Refinement ======================== */
+      const writingData = {
+        phys: {
+          prompt: '<strong>題目（General Physics）</strong>：A block of mass m slides down a frictionless incline from height h. Derive its speed at the bottom using energy conservation.',
+          stages: [
+            {
+              beforeTitle: '原始草稿（學生初稿）',
+              afterTitle: 'AI 初步問題診斷標註',
+              beforeHtml:
+                'Because the slope have no friction, the block go down from height h. <span class="hl-warn">So energy is same.</span> At top, speed is zero, so only potential energy mgh. At bottom, height is zero, so kinetic energy is 1/2 mv^2. <span class="hl-warn">Make them equal</span>, we get v = sqrt(2gh).',
+              afterHtml:
+                '診斷結果：<br>1. <span class="hl-del">the slope have / the block go</span> → 主詞動詞單複數不一致。<br>2. <span class="hl-warn">So energy is same.</span> → 未交代為何正向力不做功（W_N = 0）與非保守力總功為零。<br>3. <span class="hl-warn">Make them equal</span> → 口語化祈使句，缺少正式符號定義（K_i, U_i, K_f, U_f）。',
+              notes: [
+                '公式結果雖然正確，但閱卷助教會扣「前提假設不完整」與「語法錯誤」分數。',
+                '缺乏對正向力垂直於位移（不做功）的關鍵物理解釋。',
+                '中式直譯（have no friction, Make them equal）影響學術專業度。'
+              ],
+              metrics: [45, 50, 40]
+            },
+            {
+              beforeTitle: 'Before · 原始草稿',
+              afterTitle: 'After · Gemini 邏輯與結構優化',
+              beforeHtml:
+                '<span class="hl-del">Because the slope have no friction, the block go down from height h. So energy is same.</span> At top, speed is zero, so only potential energy mgh. At bottom, height is zero, so kinetic energy is 1/2 mv^2. <span class="hl-del">Make them equal, we get</span> v = sqrt(2gh).',
+              afterHtml:
+                '<span class="hl-add">Since the incline is frictionless and the normal force is always perpendicular to the displacement (doing zero work), no non-conservative work acts on the block (W_nc = 0).</span> <span class="hl-add">Therefore, mechanical energy is conserved: K_i + U_i = K_f + U_f.</span> Initially, the block starts from rest at height h, giving K_i = 0 and U_i = mgh. At the bottom (y = 0), U_f = 0 and K_f = (1/2)mv². <span class="hl-add">Equating the initial and final mechanical energies yields mgh = (1/2)mv², so v = √(2gh).</span>',
+              notes: [
+                '補上「正向力恆垂直位移 ⇒ 不做功（W_nc = 0）」的嚴謹物理前提。',
+                '明確定義初末狀態符號（K_i, U_i, K_f, U_f）與參考零位面（y = 0）。',
+                '因果連接詞（Since → Therefore → yields）讓推導步驟完全符合原文書標準。'
+              ],
+              metrics: [92, 90, 78]
+            },
+            {
+              beforeTitle: 'Before · Gemini 邏輯優化版',
+              afterTitle: 'After · Grammarly 學術文法精修（最終定稿）',
+              beforeHtml:
+                'Since the incline is frictionless and the normal force is always perpendicular to the displacement (<span class="hl-del">doing zero work</span>), <span class="hl-del">no non-conservative work acts on the block</span> (W_nc = 0). Therefore, mechanical energy is conserved: K_i + U_i = K_f + U_f. Initially, the block starts from rest at height h, giving K_i = 0 and U_i = mgh. At the bottom (y = 0), U_f = 0 and K_f = (1/2)mv². Equating the initial and final mechanical energies yields mgh = (1/2)mv², <span class="hl-del">so</span> v = √(2gh).',
+              afterHtml:
+                'Because the incline is frictionless and the normal force remains perpendicular to the displacement, <span class="hl-add">the work done by non-conservative forces is zero</span> (W_nc = 0). Consequently, <span class="hl-add">total mechanical energy is conserved</span>: K_i + U_i = K_f + U_f. Taking the bottom of the incline as the reference level (y = 0), the block starts from rest at height h (K_i = 0, U_i = mgh) and reaches the bottom with U_f = 0 and K_f = (1/2)mv². Equating initial and final energies yields mgh = (1/2)mv²; <span class="hl-add">solving for v gives v = √(2gh).</span>',
+              notes: [
+                '將「no non-conservative work acts on...」修正為道地物理搭配詞「the work done by non-conservative forces is zero」。',
+                '以「Consequently」與「solving for v gives」取代口語「so」，呈現滿分學術考卷語氣。',
+                '明確點出「Taking the bottom as the reference level」，消弭所有扣分死角。'
+              ],
+              metrics: [96, 97, 98]
+            }
+          ]
+        },
+        calc: {
+          prompt: '<strong>題目（Calculus）</strong>：Use the Mean Value Theorem to prove that sin(x) ≤ x for all x ≥ 0.',
+          stages: [
+            {
+              beforeTitle: '原始草稿（學生初稿）',
+              afterTitle: 'AI 初步問題診斷標註',
+              beforeHtml:
+                'Let f(x) = sin(x). <span class="hl-warn">Use MVT</span>, we know (sin(x) - sin(0)) / (x - 0) = cos(c). Because cos(c) <= 1, so sin(x)/x <= 1. <span class="hl-warn">Multiply x to both side</span>, sin(x) <= x. Done.',
+              afterHtml:
+                '診斷結果：<br>1. <span class="hl-warn">Use MVT</span> → 未檢驗「閉區間 [0, x] 連續、開區間 (0, x) 可微」前提！<br>2. <span class="hl-del">sin(x)/x</span> → 未把 x = 0 分開討論，直接除以 x 會引發除以零疑慮。<br>3. <span class="hl-del">Multiply x to both side</span> → 介系詞誤用且漏複數（both sides）。',
+              notes: [
+                '微積分證明題未驗證定理前提（連續與可微）通常直接扣一半點數。',
+                'x = 0 邊界情況必須單獨驗證，確保分母 x > 0 才能同乘不等式不變號。',
+                '結尾「Done.」過於口語，應改為正式數學結論語句。'
+              ],
+              metrics: [42, 48, 38]
+            },
+            {
+              beforeTitle: 'Before · 原始草稿',
+              afterTitle: 'After · Gemini 邏輯與證明補全',
+              beforeHtml:
+                'Let f(x) = sin(x). <span class="hl-del">Use MVT, we know</span> (sin(x) - sin(0)) / (x - 0) = cos(c). Because cos(c) <= 1, so sin(x)/x <= 1. <span class="hl-del">Multiply x to both side, sin(x) <= x. Done.</span>',
+              afterHtml:
+                '<span class="hl-add">First, for x = 0, sin(0) = 0 ≤ 0 holds trivially. Now consider any x > 0.</span> Let f(t) = sin(t). <span class="hl-add">Since f is continuous on [0, x] and differentiable on (0, x), the Mean Value Theorem guarantees some c ∈ (0, x) such that</span> (sin(x) − sin(0)) / (x − 0) = f\'(c) = cos(c). Since cos(c) ≤ 1 for all real c, we have sin(x)/x ≤ 1. <span class="hl-add">Multiplying both sides by x > 0 preserves the inequality, giving sin(x) ≤ x for all x ≥ 0.</span>',
+              notes: [
+                '拆分 x = 0 與 x > 0 兩種情況，徹底堵住除以零與不等式變號漏洞。',
+                '完整寫出 MVT 前提條件（continuous on [0, x], differentiable on (0, x)）並區分變數 t 與端點 x。',
+                '明確指出「因為 x > 0，不等式同乘後方向不變」。'
+              ],
+              metrics: [95, 92, 82]
+            },
+            {
+              beforeTitle: 'Before · Gemini 邏輯優化版',
+              afterTitle: 'After · Grammarly 學術文法精修（最終定稿）',
+              beforeHtml:
+                'First, for x = 0, sin(0) = 0 ≤ 0 holds trivially. Now consider any x > 0. Let f(t) = sin(t). Since f is continuous on [0, x] and differentiable on (0, x), the Mean Value Theorem guarantees <span class="hl-del">some</span> c ∈ (0, x) such that (sin(x) − sin(0)) / (x − 0) = f\'(c) = cos(c). <span class="hl-del">Since</span> cos(c) ≤ 1 for all real c, we have sin(x)/x ≤ 1. Multiplying both sides by x > 0 preserves the inequality, <span class="hl-del">giving</span> sin(x) ≤ x for all x ≥ 0.',
+              afterHtml:
+                'For x = 0, the inequality holds trivially since sin(0) = 0. Now let x > 0 and define f(t) = sin(t). Because f is continuous on [0, x] and differentiable on (0, x), the Mean Value Theorem ensures <span class="hl-add">the existence of a number c ∈ (0, x)</span> such that (sin(x) − sin(0)) / (x − 0) = f\'(c) = cos(c). <span class="hl-add">Given that</span> cos(c) ≤ 1 for every real number c, it follows that sin(x)/x ≤ 1. Multiplying both sides by x > 0 preserves the direction of the inequality, <span class="hl-add">which establishes that sin(x) ≤ x for all x ≥ 0.</span>',
+              notes: [
+                '消除連續重複使用「Since」，改以「Because / Given that / it follows that」提升句式多樣性。',
+                '將「some c」精修為數學期刊常用語「the existence of a number c ∈ (0, x)」。',
+                '以「which establishes that...」收尾，呈現俐落完整的 Q.E.D. 證明結構。'
+              ],
+              metrics: [98, 97, 97]
+            }
+          ]
+        }
+      };
+
+      let currentTopic = 'phys';
+      let currentStage = 0;
+
+      function renderWriting() {
+        const topicObj = writingData[currentTopic];
+        const st = topicObj.stages[currentStage];
+        document.getElementById('writingPromptBox').innerHTML = topicObj.prompt;
+        document.getElementById('beforeTitle').textContent = st.beforeTitle;
+        document.getElementById('afterTitle').textContent = st.afterTitle;
+        document.getElementById('beforeText').innerHTML = st.beforeHtml;
+        document.getElementById('afterText').innerHTML = st.afterHtml;
+        document.getElementById('stageNotesList').innerHTML = st.notes.map((n) => `<li>${n}</li>`).join('');
+
+        const [l, t, g] = st.metrics;
+        document.getElementById('mLogicVal').textContent = `${l}%`;
+        document.getElementById('mLogicBar').style.width = `${l}%`;
+        document.getElementById('mTermVal').textContent = `${t}%`;
+        document.getElementById('mTermBar').style.width = `${t}%`;
+        document.getElementById('mGramVal').textContent = `${g}%`;
+        document.getElementById('mGramBar').style.width = `${g}%`;
+      }
+
+      document.querySelectorAll('#writingTopicBtns .filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#writingTopicBtns .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTopic = btn.dataset.topic;
+          renderWriting();
+        });
+      });
+
+      document.querySelectorAll('#stageTabs .stage-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#stageTabs .stage-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentStage = Number(tab.dataset.stage);
+          renderWriting();
+        });
+      });
+
+      renderWriting();
+
+      /* ======================== Section 5: Fullscreen, GitHub & Audio ======================== */
+      const topFullscreenBtn = document.getElementById('topFullscreenBtn');
+      const mainFullscreenBtn = document.getElementById('mainFullscreenBtn');
+      const dockFullscreenBtn = document.getElementById('dockFullscreenBtn');
+
+      function updateFullscreenLabels() {
+        const isFs = Boolean(document.fullscreenElement);
+        topFullscreenBtn.textContent = isFs ? '✕ 退出全螢幕' : '⛶ 全螢幕展示';
+        mainFullscreenBtn.textContent = isFs ? '✕ 退出全螢幕模式' : '⛶ 進入全螢幕展示';
+        dockFullscreenBtn.textContent = isFs ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          showToast('此瀏覽器環境不支援自動全螢幕，可按 F11 切換');
+        }
+      }
+
+      [topFullscreenBtn, mainFullscreenBtn, dockFullscreenBtn].forEach((b) => b.addEventListener('click', toggleFullscreen));
+      document.addEventListener('fullscreenchange', updateFullscreenLabels);
+      document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // GitHub repository link manager
+      const githubUrlInput = document.getElementById('githubUrlInput');
+      const saveGithubBtn = document.getElementById('saveGithubBtn');
+      const openGithubBtn = document.getElementById('openGithubBtn');
+      const githubStatus = document.getElementById('githubStatus');
+      let savedGithubUrl = 'https://github.com/s6a1m3/ai-study-system';
+
+      saveGithubBtn.addEventListener('click', () => {
+        const raw = githubUrlInput.value.trim();
+        if (!raw) {
+          savedGithubUrl = '';
+          githubStatus.textContent = '狀態：尚未設定（預留位）';
+          githubStatus.style.color = 'var(--amber)';
+          showToast('已清除 GitHub 預留連結');
+          return;
+        }
+        const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        savedGithubUrl = normalized;
+        githubUrlInput.value = normalized;
+        githubStatus.textContent = `已設定：${normalized}`;
+        githubStatus.style.color = 'var(--emerald)';
+        showToast('已更新 GitHub 專題倉庫網址！');
+      });
+
+      openGithubBtn.addEventListener('click', () => {
+        if (!savedGithubUrl) {
+          showToast('GitHub 連結目前為預留位，請先在上方輸入你的 Repo 網址再點「套用」');
+          githubUrlInput.focus();
+          return;
+        }
+        window.open(savedGithubUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Audio Controller: Built-in Soft Web Audio Ambient Pad + Custom SUNO .mp3
+      const playAudioBtn = document.getElementById('playAudioBtn');
+      const topAudioBtn = document.getElementById('topAudioBtn');
+      const dockAudioBtn = document.getElementById('dockAudioBtn');
+      const uploadAudioBtn = document.getElementById('uploadAudioBtn');
+      const useSynthBtn = document.getElementById('useSynthBtn');
+      const audioFileInput = document.getElementById('audioFileInput');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const volumeText = document.getElementById('volumeText');
+      const audioTrackName = document.getElementById('audioTrackName');
+      const audioBars = document.getElementById('audioBars');
+      const customAudio = document.getElementById('customAudio');
+
+      let audioMode = 'synth'; // 'synth' | 'custom'
+      let isPlaying = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let synthNodes = [];
+      let chordTimer = null;
+      let customAudioUrl = null;
+
+      function startAmbientSynth() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('此瀏覽器不支援 Web Audio，請上傳 SUNO .mp3 播放');
+          return false;
+        }
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = Number(volumeSlider.value) * 0.22;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 620;
+          filter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          masterGain._filter = filter;
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        // Warm soft lo-fi chord progression (Cmaj9 -> Am9 -> Fmaj7 -> G6)
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 329.63]
+        ];
+        let step = 0;
+
+        function playChord() {
+          stopSynthVoicesOnly();
+          const freqs = chords[step % chords.length];
+          step++;
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f * 0.5, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.18 / freqs.length, now + 1.4);
+            g.gain.linearRampToValueAtTime(0.08 / freqs.length, now + 4.4);
+            osc.connect(g);
+            g.connect(masterGain._filter);
+            osc.start(now);
+            synthNodes.push({ osc, g });
+          });
+        }
+
+        playChord();
+        chordTimer = setInterval(playChord, 4600);
+        return true;
+      }
+
+      function stopSynthVoicesOnly() {
+        synthNodes.forEach(({ osc, g }) => {
+          try {
+            if (audioCtx) {
+              g.gain.cancelScheduledValues(audioCtx.currentTime);
+              g.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+              osc.stop(audioCtx.currentTime + 0.4);
+            } else {
+              osc.stop();
+            }
+          } catch (e) {}
+        });
+        synthNodes = [];
+      }
+
+      function stopAmbientSynth() {
+        clearInterval(chordTimer);
+        chordTimer = null;
+        stopSynthVoicesOnly();
+      }
+
+      function syncAudioUI() {
+        audioBars.classList.toggle('playing', isPlaying);
+        playAudioBtn.textContent = isPlaying ? '⏸ 暫停背景音' : '▶ 播放背景音';
+        topAudioBtn.textContent = isPlaying ? '⏸ 暫停音樂' : '♪ 開啟背景音';
+        dockAudioBtn.textContent = isPlaying ? '⏸ 暫停音景' : '▶ 背景音';
+      }
+
+      async function toggleAudio() {
+        if (!isPlaying) {
+          if (audioMode === 'synth') {
+            if (startAmbientSynth()) {
+              isPlaying = true;
+              showToast('已開啟內建柔和專注背景音');
+            }
+          } else {
+            try {
+              customAudio.volume = Number(volumeSlider.value);
+              await customAudio.play();
+              isPlaying = true;
+            } catch (e) {
+              showToast('播放 SUNO 音檔失敗，請重新選擇有效的音訊檔案');
+            }
+          }
+        } else {
+          if (audioMode === 'synth') stopAmbientSynth();
+          else customAudio.pause();
+          isPlaying = false;
+        }
+        syncAudioUI();
+      }
+
+      [playAudioBtn, topAudioBtn, dockAudioBtn].forEach((b) => b.addEventListener('click', toggleAudio));
+
+      volumeSlider.addEventListener('input', () => {
+        const val = Number(volumeSlider.value);
+        volumeText.textContent = `${Math.round(val * 100)}%`;
+        customAudio.volume = val;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(val * 0.22, audioCtx.currentTime, 0.08);
+        }
+      });
+
+      uploadAudioBtn.addEventListener('click', () => audioFileInput.click());
+      audioFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopAmbientSynth();
+        if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+        customAudioUrl = URL.createObjectURL(file);
+        customAudio.src = customAudioUrl;
+        customAudio.volume = Number(volumeSlider.value);
+        audioMode = 'custom';
+        audioTrackName.textContent = `目前音源（SUNO 自訂）：${file.name}`;
+        useSynthBtn.style.display = 'inline-flex';
+        try {
+          await customAudio.play();
+          isPlaying = true;
+          showToast(`開始播放 SUNO 背景音樂：${file.name}`);
+        } catch (err) {
+          isPlaying = false;
+          showToast('已載入音檔，請點擊「播放背景音」開始');
+        }
+        syncAudioUI();
+      });
+
+      useSynthBtn.addEventListener('click', () => {
+        customAudio.pause();
+        audioMode = 'synth';
+        audioTrackName.textContent = '目前音源：內建柔和專注音景（Web Audio 合成，離線免音檔）';
+        useSynthBtn.style.display = 'none';
+        if (isPlaying) startAmbientSynth();
+        syncAudioUI();
+        showToast('已切換回內建柔和背景音');
+      });
+    })();
+  </script>
+</body>
+</html>
